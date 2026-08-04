@@ -1,0 +1,404 @@
+{
+  "key_seed_hex": "4242424242424242424242424242424242424242424242424242424242424242",
+  "public_key": "IVL40Zt5HSRFMkLhXy6rbLfP+ntqXtMAl5YOBpiB2xI=",
+  "vectors": [
+    {
+      "id": "basic",
+      "description": "Mike's independent reference case: POST /api/v1/ar/aging with empty body",
+      "fork_point": "baseline",
+      "input": {
+        "method": "POST",
+        "path": "/api/v1/ar/aging",
+        "body": "",
+        "tenant_id": "test-tenant",
+        "agent_id": "agent-a",
+        "created": 1785000000,
+        "nonce": "abc123",
+        "kid": "agent-a-2026a"
+      },
+      "expected": {
+        "content_digest": "sha-256=:47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=:",
+        "signing_base_hex": "22406d6574686f64223a20504f53540a224070617468223a202f6170692f76312f61722f6167696e670a22636f6e74656e742d646967657374223a207368612d3235363d3a3437444551706a38484253612b2f54496d572b354a4365755165526b6d354e4d704a575a473368537546553d3a0a2274656e616e745f6964223a20746573742d74656e616e740a226167656e745f6964223a206167656e742d610a22407369676e61747572652d706172616d73223a202822406d6574686f642220224070617468222022636f6e74656e742d64696765737422202274656e616e745f69642220226167656e745f696422293b637265617465643d313738353030303030303b6e6f6e63653d22616263313233223b6b657969643d226167656e742d612d3230323661223b616c673d226564323535313922",
+        "signing_base_len": 310,
+        "trailing_newline": false,
+        "signing_base_digest": "YYD0vL5sNyBtYaY9GvWClKKA+ca6XvQ+DZrQzVYnn/8=",
+        "signature": "OOr08KU5xMU80doOGurnttK81rT3ULwWLS876tDEYz823vIRWiOfAl1qppeEjPYFdBN7k1OMBCAOf5tsQ89DAg=="
+      }
+    },
+    {
+      "id": "trailing_newline",
+      "description": "Verify signing base has no trailing newline after @signature-params line",
+      "fork_point": "trailing_newline",
+      "input": {
+        "method": "POST",
+        "path": "/api/v1/query",
+        "body": "{\"query_id\":\"query_a\"}",
+        "tenant_id": "test-tenant",
+        "agent_id": "agent-b",
+        "created": 1785000000,
+        "nonce": "nonce-trail",
+        "kid": "agent-b-2026a"
+      },
+      "expected": {
+        "content_digest": "sha-256=:FqCxNHZtzjeIsQD7IrdFLyY3IuRye8hB1nU+YJyQia8=:",
+        "signing_base_hex": "22406d6574686f64223a20504f53540a224070617468223a202f6170692f76312f71756572790a22636f6e74656e742d646967657374223a207368612d3235363d3a467143784e485a747a6a654973514437497264464c7959334975527965386842316e552b594a79516961383d3a0a2274656e616e745f6964223a20746573742d74656e616e740a226167656e745f6964223a206167656e742d620a22407369676e61747572652d706172616d73223a202822406d6574686f642220224070617468222022636f6e74656e742d64696765737422202274656e616e745f69642220226167656e745f696422293b637265617465643d313738353030303030303b6e6f6e63653d226e6f6e63652d747261696c223b6b657969643d226167656e742d622d3230323661223b616c673d226564323535313922",
+        "signing_base_len": 312,
+        "trailing_newline": false,
+        "signing_base_digest": "cpxVYFNWR6EyGEjW7EMBHFyBTgRrpPtdFy6CHYw9vIU=",
+        "signature": "y76Adiv8lLhDxIatdFZflY5xG14S5+AsUAltOtYMNCa89YqLU83tbn+bXfM8D9LYvR1AXKDlSrCgmFqOVcjyCQ=="
+      }
+    },
+    {
+      "id": "empty_body",
+      "description": "Empty request body: content-digest is sha-256 of zero bytes",
+      "fork_point": "empty_body_digest",
+      "input": {
+        "method": "GET",
+        "path": "/api/v1/health",
+        "body": "",
+        "tenant_id": "test-tenant",
+        "agent_id": "agent-c",
+        "created": 1785000000,
+        "nonce": "nonce-empty",
+        "kid": "agent-c-2026a"
+      },
+      "expected": {
+        "content_digest": "sha-256=:47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=:",
+        "signing_base_hex": "22406d6574686f64223a204745540a224070617468223a202f6170692f76312f6865616c74680a22636f6e74656e742d646967657374223a207368612d3235363d3a3437444551706a38484253612b2f54496d572b354a4365755165526b6d354e4d704a575a473368537546553d3a0a2274656e616e745f6964223a20746573742d74656e616e740a226167656e745f6964223a206167656e742d630a22407369676e61747572652d706172616d73223a202822406d6574686f642220224070617468222022636f6e74656e742d64696765737422202274656e616e745f69642220226167656e745f696422293b637265617465643d313738353030303030303b6e6f6e63653d226e6f6e63652d656d707479223b6b657969643d226167656e742d632d3230323661223b616c673d226564323535313922",
+        "signing_base_len": 312,
+        "trailing_newline": false,
+        "signing_base_digest": "UoeE6auFELavRAlTbPRkzdWb4H7uFgRFbs9w3mWc7m4=",
+        "signature": "BpmUNbbPlg48IQQD7GqL6ToBB0IMAUz4EI56Imv5frNhB37L7/J901eEKOuTTuNUSa41Kz61bACb6s0veXayDw=="
+      }
+    },
+    {
+      "id": "std_base64",
+      "description": "Content-digest uses standard base64 (with + and /), not URL-safe",
+      "fork_point": "std_base64",
+      "input": {
+        "method": "POST",
+        "path": "/api/v1/ar/aging",
+        "body": "{\"data\":\"test-base64-chars-that-produce-plus-slash\"}",
+        "tenant_id": "test-tenant",
+        "agent_id": "agent-a",
+        "created": 1785000000,
+        "nonce": "nonce-b64",
+        "kid": "agent-a-2026a"
+      },
+      "expected": {
+        "content_digest": "sha-256=:DBnP34Vee2DNYTXGvBF3EF5RGei3pp+AlU/ubAwoAWg=:",
+        "signing_base_hex": "22406d6574686f64223a20504f53540a224070617468223a202f6170692f76312f61722f6167696e670a22636f6e74656e742d646967657374223a207368612d3235363d3a44426e50333456656532444e5954584776424633454635524765693370702b416c552f756241776f4157673d3a0a2274656e616e745f6964223a20746573742d74656e616e740a226167656e745f6964223a206167656e742d610a22407369676e61747572652d706172616d73223a202822406d6574686f642220224070617468222022636f6e74656e742d64696765737422202274656e616e745f69642220226167656e745f696422293b637265617465643d313738353030303030303b6e6f6e63653d226e6f6e63652d623634223b6b657969643d226167656e742d612d3230323661223b616c673d226564323535313922",
+        "signing_base_len": 313,
+        "trailing_newline": false,
+        "signing_base_digest": "0zUrA/f7Ym+fnaAdY5nYkMQqcnUBOeEdEKmr5icqu+0=",
+        "signature": "1+tJ0Rigi82PF6nt5QNDereVidRuTOydbmMZCKA+GTJ+9NB5Fc2bAN5l+naZYj4uqt11mA3q3IZdsTwmT07vCw=="
+      }
+    },
+    {
+      "id": "created_integer",
+      "description": "created parameter is a bare decimal integer (not quoted, not floating-point)",
+      "fork_point": "created_integer",
+      "input": {
+        "method": "POST",
+        "path": "/api/v1/query",
+        "body": "{}",
+        "tenant_id": "test-tenant",
+        "agent_id": "agent-a",
+        "created": 1785000060,
+        "nonce": "nonce-int",
+        "kid": "agent-a-2026a"
+      },
+      "expected": {
+        "content_digest": "sha-256=:RBNvo1WzZ4oRRq0W9+hknpT7T8If536DEMBg9hyq/4o=:",
+        "signing_base_hex": "22406d6574686f64223a20504f53540a224070617468223a202f6170692f76312f71756572790a22636f6e74656e742d646967657374223a207368612d3235363d3a52424e766f31577a5a346f5252713057392b686b6e7054375438496635333644454d4267396879712f346f3d3a0a2274656e616e745f6964223a20746573742d74656e616e740a226167656e745f6964223a206167656e742d610a22407369676e61747572652d706172616d73223a202822406d6574686f642220224070617468222022636f6e74656e742d64696765737422202274656e616e745f69642220226167656e745f696422293b637265617465643d313738353030303036303b6e6f6e63653d226e6f6e63652d696e74223b6b657969643d226167656e742d612d3230323661223b616c673d226564323535313922",
+        "signing_base_len": 310,
+        "trailing_newline": false,
+        "signing_base_digest": "Gy6PyM6Hg2EC+1uWb/cQmwswa5L/nyb4D1eybRtJkv8=",
+        "signature": "30JaOYNJuby/QtEn+X12HQ7UoBntwYM9f3930y6Ni9kyIbN7MwE1g4ahcapW15jPTdqr1RBG6JU0pyA9vHGpCA=="
+      }
+    },
+    {
+      "id": "alg_fixed",
+      "description": "alg in signature-params is always literal \"ed25519\" (never echoed from message)",
+      "fork_point": "alg_fixed",
+      "input": {
+        "method": "POST",
+        "path": "/api/v1/query",
+        "body": "{}",
+        "tenant_id": "test-tenant",
+        "agent_id": "agent-a",
+        "created": 1785000000,
+        "nonce": "nonce-alg",
+        "kid": "agent-a-2026a"
+      },
+      "expected": {
+        "content_digest": "sha-256=:RBNvo1WzZ4oRRq0W9+hknpT7T8If536DEMBg9hyq/4o=:",
+        "signing_base_hex": "22406d6574686f64223a20504f53540a224070617468223a202f6170692f76312f71756572790a22636f6e74656e742d646967657374223a207368612d3235363d3a52424e766f31577a5a346f5252713057392b686b6e7054375438496635333644454d4267396879712f346f3d3a0a2274656e616e745f6964223a20746573742d74656e616e740a226167656e745f6964223a206167656e742d610a22407369676e61747572652d706172616d73223a202822406d6574686f642220224070617468222022636f6e74656e742d64696765737422202274656e616e745f69642220226167656e745f696422293b637265617465643d313738353030303030303b6e6f6e63653d226e6f6e63652d616c67223b6b657969643d226167656e742d612d3230323661223b616c673d226564323535313922",
+        "signing_base_len": 310,
+        "trailing_newline": false,
+        "signing_base_digest": "GDjVEwTmXsSC/AZya/IdCGJiZ9E6k2MYt7LjSExk6vE=",
+        "signature": "fFL7ApGh1clZCsQqPijKXWTSxjXzjy++B4F1KXGNVR4w+KXDcSUeKFQVN26olnpOEgYDo9Qn+MUeDmsWgZzoDQ=="
+      }
+    },
+    {
+      "id": "covered_list_order",
+      "description": "Covered components in exact order: @method, @path, content-digest, tenant_id, agent_id",
+      "fork_point": "covered_list_order",
+      "input": {
+        "method": "PUT",
+        "path": "/api/v1/config",
+        "body": "{\"key\":\"value\"}",
+        "tenant_id": "test-tenant",
+        "agent_id": "agent-e",
+        "created": 1785000000,
+        "nonce": "nonce-order",
+        "kid": "agent-e-2026a"
+      },
+      "expected": {
+        "content_digest": "sha-256=:5Dq88zdSRIOcAS+WM/lYYtIyqVsA1bxzSLMJi5/tfzI=:",
+        "signing_base_hex": "22406d6574686f64223a205055540a224070617468223a202f6170692f76312f636f6e6669670a22636f6e74656e742d646967657374223a207368612d3235363d3a35447138387a645352494f6341532b574d2f6c5959744979715673413162787a534c4d4a69352f74667a493d3a0a2274656e616e745f6964223a20746573742d74656e616e740a226167656e745f6964223a206167656e742d650a22407369676e61747572652d706172616d73223a202822406d6574686f642220224070617468222022636f6e74656e742d64696765737422202274656e616e745f69642220226167656e745f696422293b637265617465643d313738353030303030303b6e6f6e63653d226e6f6e63652d6f72646572223b6b657969643d226167656e742d652d3230323661223b616c673d226564323535313922",
+        "signing_base_len": 312,
+        "trailing_newline": false,
+        "signing_base_digest": "qK30/KEjZGU+OhZdZST7siKxLBcYkSqG3bQx35fjRcA=",
+        "signature": "GsZF25Q0sYg9k7OB7dBBS2/24aOvPgqv1jW5ThCB9MB5DguFTsm8sscW2ZrF65cv5pJof7NWK5iYNIb5PWhJAg=="
+      }
+    },
+    {
+      "id": "nonce_kid_quoting",
+      "description": "nonce and keyid with hyphens/dots/underscores are quoted in signature-params",
+      "fork_point": "nonce_kid_escape",
+      "input": {
+        "method": "POST",
+        "path": "/api/v1/query",
+        "body": "{}",
+        "tenant_id": "test-tenant",
+        "agent_id": "agent-a",
+        "created": 1785000000,
+        "nonce": "a1b2c3d4e5f6a7b8a1b2c3d4e5f6a7b8",
+        "kid": "agent-a.prod_2026a-v2"
+      },
+      "expected": {
+        "content_digest": "sha-256=:RBNvo1WzZ4oRRq0W9+hknpT7T8If536DEMBg9hyq/4o=:",
+        "signing_base_hex": "22406d6574686f64223a20504f53540a224070617468223a202f6170692f76312f71756572790a22636f6e74656e742d646967657374223a207368612d3235363d3a52424e766f31577a5a346f5252713057392b686b6e7054375438496635333644454d4267396879712f346f3d3a0a2274656e616e745f6964223a20746573742d74656e616e740a226167656e745f6964223a206167656e742d610a22407369676e61747572652d706172616d73223a202822406d6574686f642220224070617468222022636f6e74656e742d64696765737422202274656e616e745f69642220226167656e745f696422293b637265617465643d313738353030303030303b6e6f6e63653d226131623263336434653566366137623861316232633364346535663661376238223b6b657969643d226167656e742d612e70726f645f32303236612d7632223b616c673d226564323535313922",
+        "signing_base_len": 341,
+        "trailing_newline": false,
+        "signing_base_digest": "KSSazUja6o2tRR7QqrewVdzQzPVp+VTAjEP8F+6LXu0=",
+        "signature": "8MIS6ob/g+2HufSiKE67biDQb8ZDOIy/+sTKbcpdWA6YdwoKLMvOrW7wddre1/dA/ktCRznxvDMHPcQMO3gaCQ=="
+      }
+    },
+    {
+      "id": "path_pipe",
+      "description": "Path with pipe character: Go EscapedPath encodes to %7C, Node pathname keeps raw — REAL DIVERGENCE",
+      "fork_point": "path_encoding_go_vs_node",
+      "input": {
+        "method": "POST",
+        "path": "/api/v1/data%7Cpipe",
+        "request_url": "https://cp.example/api/v1/data|pipe",
+        "body": "{}",
+        "tenant_id": "test-tenant",
+        "agent_id": "agent-a",
+        "created": 1785000000,
+        "nonce": "nonce-pipe",
+        "kid": "agent-a-2026a"
+      },
+      "expected": {
+        "content_digest": "sha-256=:RBNvo1WzZ4oRRq0W9+hknpT7T8If536DEMBg9hyq/4o=:",
+        "signing_base_hex": "22406d6574686f64223a20504f53540a224070617468223a202f6170692f76312f64617461253743706970650a22636f6e74656e742d646967657374223a207368612d3235363d3a52424e766f31577a5a346f5252713057392b686b6e7054375438496635333644454d4267396879712f346f3d3a0a2274656e616e745f6964223a20746573742d74656e616e740a226167656e745f6964223a206167656e742d610a22407369676e61747572652d706172616d73223a202822406d6574686f642220224070617468222022636f6e74656e742d64696765737422202274656e616e745f69642220226167656e745f696422293b637265617465643d313738353030303030303b6e6f6e63653d226e6f6e63652d70697065223b6b657969643d226167656e742d612d3230323661223b616c673d226564323535313922",
+        "signing_base_len": 317,
+        "trailing_newline": false,
+        "signing_base_digest": "3XiclvfSiFrWJw13OKNYdnHGQERyUuS+TNobsZG8t1s=",
+        "signature": "VRuvPwXi7DIcTmYXIhx2v/YuHtV3c3zOuu/tzxMGYhXvgpHbQOvvIpgqfJ6LABF2GVPWZCC1mhwhTZnIBI0aDQ=="
+      }
+    },
+    {
+      "id": "path_caret",
+      "description": "Path with caret character: Go EscapedPath encodes to %5E, Node pathname keeps raw — REAL DIVERGENCE",
+      "fork_point": "path_encoding_go_vs_node",
+      "input": {
+        "method": "POST",
+        "path": "/api/v1/c%5Ed",
+        "request_url": "https://cp.example/api/v1/c^d",
+        "body": "{}",
+        "tenant_id": "test-tenant",
+        "agent_id": "agent-a",
+        "created": 1785000000,
+        "nonce": "nonce-caret",
+        "kid": "agent-a-2026a"
+      },
+      "expected": {
+        "content_digest": "sha-256=:RBNvo1WzZ4oRRq0W9+hknpT7T8If536DEMBg9hyq/4o=:",
+        "signing_base_hex": "22406d6574686f64223a20504f53540a224070617468223a202f6170692f76312f63253545640a22636f6e74656e742d646967657374223a207368612d3235363d3a52424e766f31577a5a346f5252713057392b686b6e7054375438496635333644454d4267396879712f346f3d3a0a2274656e616e745f6964223a20746573742d74656e616e740a226167656e745f6964223a206167656e742d610a22407369676e61747572652d706172616d73223a202822406d6574686f642220224070617468222022636f6e74656e742d64696765737422202274656e616e745f69642220226167656e745f696422293b637265617465643d313738353030303030303b6e6f6e63653d226e6f6e63652d6361726574223b6b657969643d226167656e742d612d3230323661223b616c673d226564323535313922",
+        "signing_base_len": 312,
+        "trailing_newline": false,
+        "signing_base_digest": "Lt3CLKZ+PVPRqxZwONfHo062iHVJHqwa/cwi7cgwI1c=",
+        "signature": "sl6fmGVGTlCn0JfQKyBXp6HPvgay1ly+JxYXsG1dmNhVY/gSxW1cU8WB2tuImSPb7UHA5H6aHMCg6lTGCnfxDg=="
+      }
+    },
+    {
+      "id": "path_encoded_slash",
+      "description": "Path with pre-encoded %2F: must be preserved as-is, no double-encoding to %252F",
+      "fork_point": "path_encoded_slash",
+      "input": {
+        "method": "POST",
+        "path": "/api/v1/files%2Fsubpath%2Fdoc.json",
+        "request_url": "https://cp.example/api/v1/files%2Fsubpath%2Fdoc.json",
+        "body": "{}",
+        "tenant_id": "test-tenant",
+        "agent_id": "agent-a",
+        "created": 1785000000,
+        "nonce": "nonce-slash",
+        "kid": "agent-a-2026a"
+      },
+      "expected": {
+        "content_digest": "sha-256=:RBNvo1WzZ4oRRq0W9+hknpT7T8If536DEMBg9hyq/4o=:",
+        "signing_base_hex": "22406d6574686f64223a20504f53540a224070617468223a202f6170692f76312f66696c657325324673756270617468253246646f632e6a736f6e0a22636f6e74656e742d646967657374223a207368612d3235363d3a52424e766f31577a5a346f5252713057392b686b6e7054375438496635333644454d4267396879712f346f3d3a0a2274656e616e745f6964223a20746573742d74656e616e740a226167656e745f6964223a206167656e742d610a22407369676e61747572652d706172616d73223a202822406d6574686f642220224070617468222022636f6e74656e742d64696765737422202274656e616e745f69642220226167656e745f696422293b637265617465643d313738353030303030303b6e6f6e63653d226e6f6e63652d736c617368223b6b657969643d226167656e742d612d3230323661223b616c673d226564323535313922",
+        "signing_base_len": 333,
+        "trailing_newline": false,
+        "signing_base_digest": "pNmE2Mh6BQ3XMRcYPEnWX4g7eSZJoJgxfuw/fEz0k1I=",
+        "signature": "vasnX3AjGPfvd5WjOa3i9rqEjxcUk5RpJ+UmZQE3570r1hwEXmMMFyh5Z50AOToK2JHmxwpJuJO81eTZRzAuCw=="
+      }
+    },
+    {
+      "id": "path_no_divergence_brackets",
+      "description": "Path with [ ] characters: both Go and Node keep raw (no encoding, no divergence)",
+      "fork_point": "path_encoding_agreement",
+      "input": {
+        "method": "POST",
+        "path": "/api/v1/a[b]c",
+        "request_url": "https://cp.example/api/v1/a[b]c",
+        "body": "{}",
+        "tenant_id": "test-tenant",
+        "agent_id": "agent-a",
+        "created": 1785000000,
+        "nonce": "nonce-brk",
+        "kid": "agent-a-2026a"
+      },
+      "expected": {
+        "content_digest": "sha-256=:RBNvo1WzZ4oRRq0W9+hknpT7T8If536DEMBg9hyq/4o=:",
+        "signing_base_hex": "22406d6574686f64223a20504f53540a224070617468223a202f6170692f76312f615b625d630a22636f6e74656e742d646967657374223a207368612d3235363d3a52424e766f31577a5a346f5252713057392b686b6e7054375438496635333644454d4267396879712f346f3d3a0a2274656e616e745f6964223a20746573742d74656e616e740a226167656e745f6964223a206167656e742d610a22407369676e61747572652d706172616d73223a202822406d6574686f642220224070617468222022636f6e74656e742d64696765737422202274656e616e745f69642220226167656e745f696422293b637265617465643d313738353030303030303b6e6f6e63653d226e6f6e63652d62726b223b6b657969643d226167656e742d612d3230323661223b616c673d226564323535313922",
+        "signing_base_len": 310,
+        "trailing_newline": false,
+        "signing_base_digest": "W63YOLSROg03jwZKMRzoIw/nEUVXSGQp3hWsDxp0W1w=",
+        "signature": "Q76CBg8gDBSFzwPj6cM72j8CFnWxyVXeuslUsxbYfbOgZc1moX7Tjwd59JFx2ZXfgRhz6cPK7oOoNxpfIQ78BQ=="
+      }
+    },
+    {
+      "id": "path_no_divergence_encoded",
+      "description": "Path with backtick and braces: both Go and Node encode identically (%60, %7B, %7D — no divergence)",
+      "fork_point": "path_encoding_agreement",
+      "input": {
+        "method": "POST",
+        "path": "/api/v1/e%60f%7Bg%7Dh",
+        "request_url": "https://cp.example/api/v1/e`f{g}h",
+        "body": "{}",
+        "tenant_id": "test-tenant",
+        "agent_id": "agent-a",
+        "created": 1785000000,
+        "nonce": "nonce-enc",
+        "kid": "agent-a-2026a"
+      },
+      "expected": {
+        "content_digest": "sha-256=:RBNvo1WzZ4oRRq0W9+hknpT7T8If536DEMBg9hyq/4o=:",
+        "signing_base_hex": "22406d6574686f64223a20504f53540a224070617468223a202f6170692f76312f652536306625374267253744680a22636f6e74656e742d646967657374223a207368612d3235363d3a52424e766f31577a5a346f5252713057392b686b6e7054375438496635333644454d4267396879712f346f3d3a0a2274656e616e745f6964223a20746573742d74656e616e740a226167656e745f6964223a206167656e742d610a22407369676e61747572652d706172616d73223a202822406d6574686f642220224070617468222022636f6e74656e742d64696765737422202274656e616e745f69642220226167656e745f696422293b637265617465643d313738353030303030303b6e6f6e63653d226e6f6e63652d656e63223b6b657969643d226167656e742d612d3230323661223b616c673d226564323535313922",
+        "signing_base_len": 318,
+        "trailing_newline": false,
+        "signing_base_digest": "V5qVut5+M8Jy7lTya4gZrMhSUSOiPcBDDPB0f4HXBts=",
+        "signature": "mCCuU1ioOpuvmIZB3wDHU5ZI6MXMWECljElI1kjZl673iw+z9GyAJhBuNLsT2mzE+iHFUfqNbWpxx5wxC6jnCw=="
+      }
+    },
+    {
+      "id": "path_no_divergence_cjk",
+      "description": "Path with CJK characters: both Go and Node encode identically (%E6%95%B0... — no divergence)",
+      "fork_point": "path_encoding_agreement",
+      "input": {
+        "method": "POST",
+        "path": "/api/v1/%E6%95%B0%E6%8D%AE",
+        "request_url": "https://cp.example/api/v1/数据",
+        "body": "{}",
+        "tenant_id": "test-tenant",
+        "agent_id": "agent-a",
+        "created": 1785000000,
+        "nonce": "nonce-cjk",
+        "kid": "agent-a-2026a"
+      },
+      "expected": {
+        "content_digest": "sha-256=:RBNvo1WzZ4oRRq0W9+hknpT7T8If536DEMBg9hyq/4o=:",
+        "signing_base_hex": "22406d6574686f64223a20504f53540a224070617468223a202f6170692f76312f2545362539352542302545362538442541450a22636f6e74656e742d646967657374223a207368612d3235363d3a52424e766f31577a5a346f5252713057392b686b6e7054375438496635333644454d4267396879712f346f3d3a0a2274656e616e745f6964223a20746573742d74656e616e740a226167656e745f6964223a206167656e742d610a22407369676e61747572652d706172616d73223a202822406d6574686f642220224070617468222022636f6e74656e742d64696765737422202274656e616e745f69642220226167656e745f696422293b637265617465643d313738353030303030303b6e6f6e63653d226e6f6e63652d636a6b223b6b657969643d226167656e742d612d3230323661223b616c673d226564323535313922",
+        "signing_base_len": 323,
+        "trailing_newline": false,
+        "signing_base_digest": "YXO4Jtw+z8hZsCWcJ2McwHupmVZJpo4Rk6v5s8yPqkg=",
+        "signature": "6MbXMj3TkQeQFfkwGiwCu9zfZHLtdL/OOv839GdGRpi6AAFJRVCUgnvb5FAC01L6yybwPztV2Etbp/qtFOmsCw=="
+      }
+    },
+    {
+      "id": "path_query_excluded",
+      "description": "URL with query string: path must exclude query (?a=1&b=2 stripped), both Go EscapedPath and Node pathname agree",
+      "fork_point": "path_query_exclusion",
+      "input": {
+        "method": "POST",
+        "path": "/api/v1/query",
+        "request_url": "https://cp.example/api/v1/query?a=1&b=2",
+        "body": "{}",
+        "tenant_id": "test-tenant",
+        "agent_id": "agent-a",
+        "created": 1785000000,
+        "nonce": "nonce-query",
+        "kid": "agent-a-2026a"
+      },
+      "expected": {
+        "content_digest": "sha-256=:RBNvo1WzZ4oRRq0W9+hknpT7T8If536DEMBg9hyq/4o=:",
+        "signing_base_hex": "22406d6574686f64223a20504f53540a224070617468223a202f6170692f76312f71756572790a22636f6e74656e742d646967657374223a207368612d3235363d3a52424e766f31577a5a346f5252713057392b686b6e7054375438496635333644454d4267396879712f346f3d3a0a2274656e616e745f6964223a20746573742d74656e616e740a226167656e745f6964223a206167656e742d610a22407369676e61747572652d706172616d73223a202822406d6574686f642220224070617468222022636f6e74656e742d64696765737422202274656e616e745f69642220226167656e745f696422293b637265617465643d313738353030303030303b6e6f6e63653d226e6f6e63652d7175657279223b6b657969643d226167656e742d612d3230323661223b616c673d226564323535313922",
+        "signing_base_len": 312,
+        "trailing_newline": false,
+        "signing_base_digest": "I/2jkkpQRa1NDYfiXuhIKnm4xDOBbGHoGzChkFt6WEA=",
+        "signature": "GncAqzomhp4xjgLbSdrigwOLfJOPz97DNJcpj8b95fCPUuRFk3F0xxbcgbdNBbXX6YBtNVUmdYZP1w2wcHBJBg=="
+      }
+    },
+    {
+      "id": "ingest_mark_returned",
+      "description": "ingest signing base: canonical POST /api/v1/do/ingest (the path is a protocol constant, never carried in the frame)",
+      "fork_point": "ingest_canonical_path",
+      "input": {
+        "method": "POST",
+        "path": "/api/v1/do/ingest",
+        "body": "{\"do_no\":\"DO-2026-00123\",\"flag\":\"returned\",\"at\":\"2026-08-04T12:00:00Z\",\"source_ref\":\"scan-batch-77\"}",
+        "tenant_id": "test-tenant",
+        "agent_id": "agent-d",
+        "created": 1785000000,
+        "nonce": "ing-nonce-1",
+        "kid": "agent-d-2026a"
+      },
+      "expected": {
+        "content_digest": "sha-256=:EnUIBFU2W7Xwof50v/qdyFhHiTU4hpSU1wofMS7hTJE=:",
+        "signing_base_hex": "22406d6574686f64223a20504f53540a224070617468223a202f6170692f76312f646f2f696e676573740a22636f6e74656e742d646967657374223a207368612d3235363d3a456e554942465532573758776f663530762f716479466848695455346870535531776f664d533768544a453d3a0a2274656e616e745f6964223a20746573742d74656e616e740a226167656e745f6964223a206167656e742d640a22407369676e61747572652d706172616d73223a202822406d6574686f642220224070617468222022636f6e74656e742d64696765737422202274656e616e745f69642220226167656e745f696422293b637265617465643d313738353030303030303b6e6f6e63653d22696e672d6e6f6e63652d31223b6b657969643d226167656e742d642d3230323661223b616c673d226564323535313922",
+        "signing_base_len": 316,
+        "trailing_newline": false,
+        "signing_base_digest": "H0rU2e36uZWkScnjsXhvKj6kPJwhftAroHqDDh3YWM8=",
+        "signature": "Yp7QJR+7yLUbkMRgwaW/xsLKsi5rwXhBKM+Ma3QxjFRsW7kfJEHjVypz9PptDtLUCR7KdyyEM81Xauf9pHroAA=="
+      }
+    },
+    {
+      "id": "ingest_mark_submitted",
+      "description": "same canonical path, same agent, body differs only in flag and source_ref — content-digest and signature MUST differ, this is the only thing preventing a returned-signature being replayed as submitted",
+      "fork_point": "ingest_cross_op_replay",
+      "input": {
+        "method": "POST",
+        "path": "/api/v1/do/ingest",
+        "body": "{\"do_no\":\"DO-2026-00123\",\"flag\":\"submitted\",\"at\":\"2026-08-04T12:00:00Z\",\"source_ref\":\"gov-batch-12\"}",
+        "tenant_id": "test-tenant",
+        "agent_id": "agent-d",
+        "created": 1785000000,
+        "nonce": "ing-nonce-1",
+        "kid": "agent-d-2026a"
+      },
+      "expected": {
+        "content_digest": "sha-256=:zvvo4hyUUNlqKN8gUzSQWanEzNOt21zdDz/UXDXVDoc=:",
+        "signing_base_hex": "22406d6574686f64223a20504f53540a224070617468223a202f6170692f76312f646f2f696e676573740a22636f6e74656e742d646967657374223a207368612d3235363d3a7a76766f34687955554e6c714b4e3867557a535157616e457a4e4f7432317a64447a2f5558445856446f633d3a0a2274656e616e745f6964223a20746573742d74656e616e740a226167656e745f6964223a206167656e742d640a22407369676e61747572652d706172616d73223a202822406d6574686f642220224070617468222022636f6e74656e742d64696765737422202274656e616e745f69642220226167656e745f696422293b637265617465643d313738353030303030303b6e6f6e63653d22696e672d6e6f6e63652d31223b6b657969643d226167656e742d642d3230323661223b616c673d226564323535313922",
+        "signing_base_len": 316,
+        "trailing_newline": false,
+        "signing_base_digest": "6karJaNXerkt5ytJf1b5kyMxXnBRL8Pe0jqEexK592U=",
+        "signature": "X9tBv6qTgP45ZuV59Ig/95odbuBMuOCOu1c6ldMa7z6v+tgC/hQCuSw4thJQJpdCTKZZUzjAu/HeULDcdHLaBg=="
+      }
+    }
+  ]
+}

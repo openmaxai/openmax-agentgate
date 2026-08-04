@@ -1,0 +1,227 @@
+{
+  "created": 1785000000,
+  "pubkey": "IVL40Zt5HSRFMkLhXy6rbLfP+ntqXtMAl5YOBpiB2xI=",
+  "cases": [
+    {
+      "id": "basic",
+      "method": "POST",
+      "wire_path": "/api/v1/ar/aging",
+      "body": "",
+      "headers": {
+        "Content-Digest": "sha-256=:47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=:",
+        "X-Openmax-Tenant": "test-tenant",
+        "X-Openmax-Agent": "agent-a",
+        "Signature-Input": "sig1=(\"@method\" \"@path\" \"content-digest\" \"tenant_id\" \"agent_id\");created=1785000000;nonce=\"interop-basic\";keyid=\"agent-a-2026a\";alg=\"ed25519\"",
+        "Signature": "sig1=:7Z4/W7gL5hbLu+7pKzmsHZGDReou+6XBMFsWTokqd9ADKPQ2mVZOW/BcbLEo/tmgh+s5alk6am29y2jSVkiKBA==:"
+      }
+    },
+    {
+      "id": "trailing_newline",
+      "method": "POST",
+      "wire_path": "/api/v1/query",
+      "body": "{\"query_id\":\"query_a\"}",
+      "headers": {
+        "Content-Digest": "sha-256=:FqCxNHZtzjeIsQD7IrdFLyY3IuRye8hB1nU+YJyQia8=:",
+        "X-Openmax-Tenant": "test-tenant",
+        "X-Openmax-Agent": "agent-b",
+        "Signature-Input": "sig1=(\"@method\" \"@path\" \"content-digest\" \"tenant_id\" \"agent_id\");created=1785000000;nonce=\"interop-trailing_newline\";keyid=\"agent-b-2026a\";alg=\"ed25519\"",
+        "Signature": "sig1=:LasnQC1JcObFsVZF3QKrF4qCEYx9MY9/B5gPv2pSBAg+uS2F0bsGBczqza5+SFnDgpmfD5xcN589o4WxeAfUBg==:"
+      }
+    },
+    {
+      "id": "empty_body",
+      "method": "GET",
+      "wire_path": "/api/v1/health",
+      "body": "",
+      "headers": {
+        "Content-Digest": "sha-256=:47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=:",
+        "X-Openmax-Tenant": "test-tenant",
+        "X-Openmax-Agent": "agent-c",
+        "Signature-Input": "sig1=(\"@method\" \"@path\" \"content-digest\" \"tenant_id\" \"agent_id\");created=1785000000;nonce=\"interop-empty_body\";keyid=\"agent-c-2026a\";alg=\"ed25519\"",
+        "Signature": "sig1=:f5PZzU5ci1L+LWC27MfIILWx/2McIo49aG03/OHhxz4HtRhWzf076Detl7Un/IdFwikxJHTKuK9+uMS3zI9JBg==:"
+      }
+    },
+    {
+      "id": "std_base64",
+      "method": "POST",
+      "wire_path": "/api/v1/ar/aging",
+      "body": "{\"data\":\"test-base64-chars-that-produce-plus-slash\"}",
+      "headers": {
+        "Content-Digest": "sha-256=:DBnP34Vee2DNYTXGvBF3EF5RGei3pp+AlU/ubAwoAWg=:",
+        "X-Openmax-Tenant": "test-tenant",
+        "X-Openmax-Agent": "agent-a",
+        "Signature-Input": "sig1=(\"@method\" \"@path\" \"content-digest\" \"tenant_id\" \"agent_id\");created=1785000000;nonce=\"interop-std_base64\";keyid=\"agent-a-2026a\";alg=\"ed25519\"",
+        "Signature": "sig1=:S3ThP0j0V5tn3gSPiitOqPmtxhywQURO91sN+RYY1GYVyZ8jRZ7sGlA6WDjPSE0t0QuwuOEL2E/1wJVGispoCw==:"
+      }
+    },
+    {
+      "id": "created_integer",
+      "method": "POST",
+      "wire_path": "/api/v1/query",
+      "body": "{}",
+      "headers": {
+        "Content-Digest": "sha-256=:RBNvo1WzZ4oRRq0W9+hknpT7T8If536DEMBg9hyq/4o=:",
+        "X-Openmax-Tenant": "test-tenant",
+        "X-Openmax-Agent": "agent-a",
+        "Signature-Input": "sig1=(\"@method\" \"@path\" \"content-digest\" \"tenant_id\" \"agent_id\");created=1785000000;nonce=\"interop-created_integer\";keyid=\"agent-a-2026a\";alg=\"ed25519\"",
+        "Signature": "sig1=:1z+MSrknawDkkzz4/b7kwxZagRxk+hHMeeTRmDxU3JRqgW8XWfSWz8SIHucoLEULjGCVlcVIIatEvGCHv++8AA==:"
+      }
+    },
+    {
+      "id": "alg_fixed",
+      "method": "POST",
+      "wire_path": "/api/v1/query",
+      "body": "{}",
+      "headers": {
+        "Content-Digest": "sha-256=:RBNvo1WzZ4oRRq0W9+hknpT7T8If536DEMBg9hyq/4o=:",
+        "X-Openmax-Tenant": "test-tenant",
+        "X-Openmax-Agent": "agent-a",
+        "Signature-Input": "sig1=(\"@method\" \"@path\" \"content-digest\" \"tenant_id\" \"agent_id\");created=1785000000;nonce=\"interop-alg_fixed\";keyid=\"agent-a-2026a\";alg=\"ed25519\"",
+        "Signature": "sig1=:G8U3mlTJe5aMVAtYHO4cEmURQQN8Zgkf0Lx26HSpw3QJquh+IVQ7cFCab24UgjETgy6KWmCSO/v/XnRWz5VKDw==:"
+      }
+    },
+    {
+      "id": "covered_list_order",
+      "method": "PUT",
+      "wire_path": "/api/v1/config",
+      "body": "{\"key\":\"value\"}",
+      "headers": {
+        "Content-Digest": "sha-256=:5Dq88zdSRIOcAS+WM/lYYtIyqVsA1bxzSLMJi5/tfzI=:",
+        "X-Openmax-Tenant": "test-tenant",
+        "X-Openmax-Agent": "agent-e",
+        "Signature-Input": "sig1=(\"@method\" \"@path\" \"content-digest\" \"tenant_id\" \"agent_id\");created=1785000000;nonce=\"interop-covered_list_order\";keyid=\"agent-e-2026a\";alg=\"ed25519\"",
+        "Signature": "sig1=:pqLzhe5omnn9/JAVx0R39D1ewlGPFTNtA3Rz9ljA3BJzLdtpr4fODz09njPZoIXXzDHyQfipaEW0t/O7dv8oBQ==:"
+      }
+    },
+    {
+      "id": "nonce_kid_quoting",
+      "method": "POST",
+      "wire_path": "/api/v1/query",
+      "body": "{}",
+      "headers": {
+        "Content-Digest": "sha-256=:RBNvo1WzZ4oRRq0W9+hknpT7T8If536DEMBg9hyq/4o=:",
+        "X-Openmax-Tenant": "test-tenant",
+        "X-Openmax-Agent": "agent-a",
+        "Signature-Input": "sig1=(\"@method\" \"@path\" \"content-digest\" \"tenant_id\" \"agent_id\");created=1785000000;nonce=\"interop-nonce_kid_quoting\";keyid=\"agent-a.prod_2026a-v2\";alg=\"ed25519\"",
+        "Signature": "sig1=:D/mbCVkxMmNT5HsjYyinRgN/oBO2ZB2VUucXSsu4zdpe2xmVenc7JMoERsVOtZYqlySEjSHkQJqU+tn3q3wuAw==:"
+      }
+    },
+    {
+      "id": "path_pipe",
+      "method": "POST",
+      "wire_path": "/api/v1/data%7Cpipe",
+      "body": "{}",
+      "headers": {
+        "Content-Digest": "sha-256=:RBNvo1WzZ4oRRq0W9+hknpT7T8If536DEMBg9hyq/4o=:",
+        "X-Openmax-Tenant": "test-tenant",
+        "X-Openmax-Agent": "agent-a",
+        "Signature-Input": "sig1=(\"@method\" \"@path\" \"content-digest\" \"tenant_id\" \"agent_id\");created=1785000000;nonce=\"interop-path_pipe\";keyid=\"agent-a-2026a\";alg=\"ed25519\"",
+        "Signature": "sig1=:0IdaJanWp7u7IYM08/H911lmXetCTSXyfvRp+JQRTDPp6a0Q6SFnj4YrnaQROFK883m8gWHIHsXyQq0AmVADAg==:"
+      }
+    },
+    {
+      "id": "path_caret",
+      "method": "POST",
+      "wire_path": "/api/v1/c%5Ed",
+      "body": "{}",
+      "headers": {
+        "Content-Digest": "sha-256=:RBNvo1WzZ4oRRq0W9+hknpT7T8If536DEMBg9hyq/4o=:",
+        "X-Openmax-Tenant": "test-tenant",
+        "X-Openmax-Agent": "agent-a",
+        "Signature-Input": "sig1=(\"@method\" \"@path\" \"content-digest\" \"tenant_id\" \"agent_id\");created=1785000000;nonce=\"interop-path_caret\";keyid=\"agent-a-2026a\";alg=\"ed25519\"",
+        "Signature": "sig1=:LX6vQ1cq0vRj6HTPl3OIimLErYkLQK84DZ6eLI/etp1M4BYbeSk8kPHOoxLIBO8eTV9LaH1BXf31VJpJNBy3BQ==:"
+      }
+    },
+    {
+      "id": "path_encoded_slash",
+      "method": "POST",
+      "wire_path": "/api/v1/files%2Fsubpath%2Fdoc.json",
+      "body": "{}",
+      "headers": {
+        "Content-Digest": "sha-256=:RBNvo1WzZ4oRRq0W9+hknpT7T8If536DEMBg9hyq/4o=:",
+        "X-Openmax-Tenant": "test-tenant",
+        "X-Openmax-Agent": "agent-a",
+        "Signature-Input": "sig1=(\"@method\" \"@path\" \"content-digest\" \"tenant_id\" \"agent_id\");created=1785000000;nonce=\"interop-path_encoded_slash\";keyid=\"agent-a-2026a\";alg=\"ed25519\"",
+        "Signature": "sig1=:Yx3MxNa2qqObpQjn69hFPJJNRmYevK2I3lfg1d7/neREf7mtarDntUiY3pDVv9b4asQGcmZqX6lHOfq+eHK0BQ==:"
+      }
+    },
+    {
+      "id": "path_no_divergence_brackets",
+      "method": "POST",
+      "wire_path": "/api/v1/a[b]c",
+      "body": "{}",
+      "headers": {
+        "Content-Digest": "sha-256=:RBNvo1WzZ4oRRq0W9+hknpT7T8If536DEMBg9hyq/4o=:",
+        "X-Openmax-Tenant": "test-tenant",
+        "X-Openmax-Agent": "agent-a",
+        "Signature-Input": "sig1=(\"@method\" \"@path\" \"content-digest\" \"tenant_id\" \"agent_id\");created=1785000000;nonce=\"interop-path_no_divergence_brackets\";keyid=\"agent-a-2026a\";alg=\"ed25519\"",
+        "Signature": "sig1=:n53LBIn4QK/Pc7F8tfWKlWu82MiwgNN3862kMXRZvG/7H+jGvm0XfqeF/ZU8DDLinTtaKTtwrtfFDDaFeJ8GDQ==:"
+      }
+    },
+    {
+      "id": "path_no_divergence_encoded",
+      "method": "POST",
+      "wire_path": "/api/v1/e%60f%7Bg%7Dh",
+      "body": "{}",
+      "headers": {
+        "Content-Digest": "sha-256=:RBNvo1WzZ4oRRq0W9+hknpT7T8If536DEMBg9hyq/4o=:",
+        "X-Openmax-Tenant": "test-tenant",
+        "X-Openmax-Agent": "agent-a",
+        "Signature-Input": "sig1=(\"@method\" \"@path\" \"content-digest\" \"tenant_id\" \"agent_id\");created=1785000000;nonce=\"interop-path_no_divergence_encoded\";keyid=\"agent-a-2026a\";alg=\"ed25519\"",
+        "Signature": "sig1=:nQ1VpZNvOxnH+M6HPJiJWEVM5lO67zLaLYl2vxkWK4MVSA7vAC/Toz5Ze0ohcCduSrHXtoa4I2hJCpBRcBG/Bw==:"
+      }
+    },
+    {
+      "id": "path_no_divergence_cjk",
+      "method": "POST",
+      "wire_path": "/api/v1/%E6%95%B0%E6%8D%AE",
+      "body": "{}",
+      "headers": {
+        "Content-Digest": "sha-256=:RBNvo1WzZ4oRRq0W9+hknpT7T8If536DEMBg9hyq/4o=:",
+        "X-Openmax-Tenant": "test-tenant",
+        "X-Openmax-Agent": "agent-a",
+        "Signature-Input": "sig1=(\"@method\" \"@path\" \"content-digest\" \"tenant_id\" \"agent_id\");created=1785000000;nonce=\"interop-path_no_divergence_cjk\";keyid=\"agent-a-2026a\";alg=\"ed25519\"",
+        "Signature": "sig1=:yVWkkgYyXNYxwulx/hoMUPzGCfr6PjjEXTZmBkfG++dXqclvax5RSp37AX7HiOeOJH0KELY4x+YSFCjov7MGAg==:"
+      }
+    },
+    {
+      "id": "path_query_excluded",
+      "method": "POST",
+      "wire_path": "/api/v1/query",
+      "body": "{}",
+      "headers": {
+        "Content-Digest": "sha-256=:RBNvo1WzZ4oRRq0W9+hknpT7T8If536DEMBg9hyq/4o=:",
+        "X-Openmax-Tenant": "test-tenant",
+        "X-Openmax-Agent": "agent-a",
+        "Signature-Input": "sig1=(\"@method\" \"@path\" \"content-digest\" \"tenant_id\" \"agent_id\");created=1785000000;nonce=\"interop-path_query_excluded\";keyid=\"agent-a-2026a\";alg=\"ed25519\"",
+        "Signature": "sig1=:TwhCLGdBwmdPEQBK26HlN2RVoTzXOZvWwTI+eqnfTCbRGOuxskfecDfsDufOdkOqAFHLyj6dSVfeFephsJirBQ==:"
+      }
+    },
+    {
+      "id": "ingest_mark_returned",
+      "method": "POST",
+      "wire_path": "/api/v1/do/ingest",
+      "body": "{\"do_no\":\"DO-2026-00123\",\"flag\":\"returned\",\"at\":\"2026-08-04T12:00:00Z\",\"source_ref\":\"scan-batch-77\"}",
+      "headers": {
+        "Content-Digest": "sha-256=:EnUIBFU2W7Xwof50v/qdyFhHiTU4hpSU1wofMS7hTJE=:",
+        "X-Openmax-Tenant": "test-tenant",
+        "X-Openmax-Agent": "agent-d",
+        "Signature-Input": "sig1=(\"@method\" \"@path\" \"content-digest\" \"tenant_id\" \"agent_id\");created=1785000000;nonce=\"interop-ingest_mark_returned\";keyid=\"agent-d-2026a\";alg=\"ed25519\"",
+        "Signature": "sig1=:+N3euklqHKZ3KaHNFVUYbnu7Xh1djUhLOJOGALQjz/4Y5jh2wgfD5G1FyAjUd3AdBRTdf0ocVqh47Rjq8PibCg==:"
+      }
+    },
+    {
+      "id": "ingest_mark_submitted",
+      "method": "POST",
+      "wire_path": "/api/v1/do/ingest",
+      "body": "{\"do_no\":\"DO-2026-00123\",\"flag\":\"submitted\",\"at\":\"2026-08-04T12:00:00Z\",\"source_ref\":\"gov-batch-12\"}",
+      "headers": {
+        "Content-Digest": "sha-256=:zvvo4hyUUNlqKN8gUzSQWanEzNOt21zdDz/UXDXVDoc=:",
+        "X-Openmax-Tenant": "test-tenant",
+        "X-Openmax-Agent": "agent-d",
+        "Signature-Input": "sig1=(\"@method\" \"@path\" \"content-digest\" \"tenant_id\" \"agent_id\");created=1785000000;nonce=\"interop-ingest_mark_submitted\";keyid=\"agent-d-2026a\";alg=\"ed25519\"",
+        "Signature": "sig1=:ldOZZBBgQZEqoezpowSfCN6OQGUYjXB+qFMW84P3fNpw0rN09mlNJ2r57l1TXygYbusmfgglm0qIbOP9ohBVDA==:"
+      }
+    }
+  ]
+}

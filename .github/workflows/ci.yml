@@ -1,0 +1,89 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Unit tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci --no-audit --no-fund || npm install --no-audit --no-fund
+      - run: npm test
+
+  lint:
+    name: Lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Syntax check every source file
+        run: |
+          set -e
+          for f in $(find src test -name '*.js'); do node --check "$f"; done
+
+  golden-vectors:
+    name: Golden vector integrity
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Vector file must be present and non-trivial
+        run: |
+          set -e
+          count=$(node -e "console.log(require('./testdata/vectors.json').vectors.length)")
+          echo "vector count: $count"
+          # A silently emptied or truncated vector file would make the signing
+          # tests vacuous, so the count is asserted rather than assumed.
+          if [ "$count" -lt 17 ]; then
+            echo "expected at least 17 golden vectors, found $count" >&2
+            exit 1
+          fi
+      - name: Fixtures must not carry customer or internal identifiers
+        run: |
+          set -e
+          # This repository is public. Fixtures use neutral identifiers only.
+          if grep -rniE 'ajj|finops-core|debtor_aging|autocount' testdata README.md src; then
+            echo "found a real customer or internal identifier in public files" >&2
+            exit 1
+          fi
+          echo "no real identifiers present"
+
+  sast:
+    name: SAST (CodeQL)
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      security-events: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: github/codeql-action/init@v3
+        with:
+          languages: javascript
+          queries: security-extended
+      - uses: github/codeql-action/analyze@v3
+
+  secret-scan:
+    name: Secret scan
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

@@ -1,0 +1,38 @@
+{
+  "name": "openmax-agentgate",
+  "version": "0.1.0",
+  "description": "Agent identity and per-request Ed25519 signing for zylos agents",
+  "type": "module",
+  "main": "src/index.js",
+  "exports": {
+    ".": "./src/index.js",
+    "./signing": "./src/lib/signing.js",
+    "./keygen": "./src/lib/keygen.js",
+    "./client": "./src/lib/client.js"
+  },
+  "scripts": {
+    "start": "node src/index.js",
+    "test": "node --test test/*.test.js"
+  },
+  "homepage": "https://github.com/openmaxai/openmax-agentgate#readme",
+  "bugs": {
+    "url": "https://github.com/openmaxai/openmax-agentgate/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/openmaxai/openmax-agentgate.git"
+  },
+  "keywords": [
+    "zylos",
+    "agentgate",
+    "agent",
+    "ed25519",
+    "signing"
+  ],
+  "author": "Zylos AI",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "dependencies": {}
+}
