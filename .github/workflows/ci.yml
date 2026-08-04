@@ -53,15 +53,8 @@ jobs:
             echo "expected at least 17 golden vectors, found $count" >&2
             exit 1
           fi
-      - name: Fixtures must not carry customer or internal identifiers
-        run: |
-          set -e
-          # This repository is public. Fixtures use neutral identifiers only.
-          if grep -rniE 'ajj|finops-core|debtor_aging|autocount' testdata README.md src; then
-            echo "found a real customer or internal identifier in public files" >&2
-            exit 1
-          fi
-          echo "no real identifiers present"
+      - name: Fixture identifiers must be neutral
+        run: node scripts/check-fixture-identifiers.mjs
 
   sast:
     name: SAST (CodeQL)
