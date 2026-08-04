@@ -9,8 +9,11 @@ import { join } from 'node:path';
 
 const TENANT_OK = /^(test-tenant|tenant-[a-z0-9-]+)$/;
 const AGENT_OK = /^agent-[a-z0-9-]+$/;
-// Kid may carry a suffix shape (dots, underscores) because one vector pins kid quoting.
-const KID_OK = /^agent-[a-z0-9-]+([._-][a-z0-9-]+)*$/;
+// Kid may carry dots and underscores because one vector pins kid quoting. Written as a
+// single character class rather than a repeated group: with '-' in both a group body and
+// its separator class, the input can be partitioned ambiguously and the match backtracks
+// exponentially.
+const KID_OK = /^agent-[a-z0-9._-]+$/;
 
 // Identifiers appear both as JSON fields and inside HTTP header values, so both
 // shapes are inspected. A field-only check missed a planted name in the header set.
