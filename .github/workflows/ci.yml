@@ -53,15 +53,8 @@ jobs:
             echo "expected at least 17 golden vectors, found $count" >&2
             exit 1
           fi
-      - name: Fixtures must not carry customer or internal identifiers
-        run: |
-          set -e
-          # This repository is public. Fixtures use neutral identifiers only.
-          if grep -rniE 'ajj|finops-core|debtor_aging|autocount' testdata README.md src; then
-            echo "found a real customer or internal identifier in public files" >&2
-            exit 1
-          fi
-          echo "no real identifiers present"
+      - name: Fixture identifiers must be neutral
+        run: node scripts/check-fixture-identifiers.mjs
 
   sast:
     name: SAST (CodeQL)
@@ -80,10 +73,21 @@ jobs:
   secret-scan:
     name: Secret scan
     runs-on: ubuntu-latest
+    env:
+      # The gitleaks GitHub Action requires a paid licence for organisation
+      # repositories; the CLI it wraps does not. Version pinned deliberately.
+      GITLEAKS_VERSION: 8.28.0
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - uses: gitleaks/gitleaks-action@v2
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Install gitleaks
+        run: |
+          set -euo pipefail
+          curl -sSfL "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz" \
+            | tar -xz gitleaks
+          ./gitleaks version
+      - name: Scan working tree
+        run: ./gitleaks dir . --no-banner --redact
+      - name: Scan git history
+        run: ./gitleaks git . --no-banner --redact
