@@ -68,13 +68,14 @@ async function parseErrorResponse(res) {
  * @returns {Promise<object>} registration response
  * @throws {AdminPlaneError}
  */
-export async function registerKey({ controlPlaneUrl, tenantId, agentId, kid, publicKey, opsToken }) {
+export async function registerKey({ controlPlaneUrl, tenantId, agentId, kid, publicKey, opsToken, _fetch }) {
+  const fetchFn = _fetch || fetch;
   const url = `${controlPlaneUrl}/admin/v1/tenants/${encodeURIComponent(tenantId)}/agents/${encodeURIComponent(agentId)}/keys`;
 
   const headers = { 'Content-Type': 'application/json' };
   if (opsToken) headers['Authorization'] = `Bearer ${opsToken}`;
 
-  const res = await fetch(url, {
+  const res = await fetchFn(url, {
     method: 'POST',
     headers,
     body: JSON.stringify({
@@ -111,13 +112,14 @@ export async function registerKey({ controlPlaneUrl, tenantId, agentId, kid, pub
  * @returns {Promise<object>} revocation response
  * @throws {AdminPlaneError}
  */
-export async function revokeKey({ controlPlaneUrl, tenantId, agentId, kid, opsToken }) {
+export async function revokeKey({ controlPlaneUrl, tenantId, agentId, kid, opsToken, _fetch }) {
+  const fetchFn = _fetch || fetch;
   const url = `${controlPlaneUrl}/admin/v1/tenants/${encodeURIComponent(tenantId)}/agents/${encodeURIComponent(agentId)}/keys/${encodeURIComponent(kid)}`;
 
   const headers = {};
   if (opsToken) headers['Authorization'] = `Bearer ${opsToken}`;
 
-  const res = await fetch(url, { method: 'DELETE', headers });
+  const res = await fetchFn(url, { method: 'DELETE', headers });
 
   if (!res.ok) throw await parseErrorResponse(res);
   return res.json();
@@ -145,13 +147,14 @@ export async function revokeKey({ controlPlaneUrl, tenantId, agentId, kid, opsTo
  * @returns {Promise<Array<object>>} list of key records
  * @throws {AdminPlaneError}
  */
-export async function listKeys({ controlPlaneUrl, tenantId, agentId, opsToken }) {
+export async function listKeys({ controlPlaneUrl, tenantId, agentId, opsToken, _fetch }) {
+  const fetchFn = _fetch || fetch;
   const url = `${controlPlaneUrl}/admin/v1/tenants/${encodeURIComponent(tenantId)}/agents/${encodeURIComponent(agentId)}/keys`;
 
   const headers = {};
   if (opsToken) headers['Authorization'] = `Bearer ${opsToken}`;
 
-  const res = await fetch(url, { headers });
+  const res = await fetchFn(url, { headers });
 
   if (!res.ok) throw await parseErrorResponse(res);
   return res.json();

@@ -61,3 +61,4 @@ export { signRequest, signIngestRequest, contentDigest, signingBase, signingBase
 export { generateKeyPair, exportPublicKeyBase64, publicKeyFingerprint, savePrivateKey, loadPrivateKey, privateKeyFromSeed } from './lib/keygen.js';
 export { registerKey, revokeKey, listKeys } from './lib/register.js';
 export { createSigner } from './lib/client.js';
+export { VERSION } from './lib/version.js';
