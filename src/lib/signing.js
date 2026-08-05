@@ -150,13 +150,18 @@ export function sign(privateKey, base) {
  * @param {string} opts.kid - key identifier
  * @param {number} [opts.created] - unix timestamp (defaults to now)
  * @param {string} [opts.nonce] - per-request nonce (defaults to random 16-byte hex)
+ * @param {string} [opts.pathPrefix] - prefix the reverse proxy strips (e.g. "/ajj/agent"); signature covers the internal path after stripping
  * @returns {object} headers object
  */
-export function signRequest({ privateKey, method, url, body, tenantId, agentId, kid, created, nonce }) {
+export function signRequest({ privateKey, method, url, body, tenantId, agentId, kid, created, nonce, pathPrefix }) {
   const bodyBuf = Buffer.isBuffer(body) ? body : Buffer.from(body || '');
 
   const parsedUrl = new URL(url, 'https://placeholder');
-  const path = encodePath(parsedUrl.pathname);
+  let pathname = parsedUrl.pathname;
+  if (pathPrefix && pathname.startsWith(pathPrefix)) {
+    pathname = pathname.slice(pathPrefix.length) || '/';
+  }
+  const path = encodePath(pathname);
 
   const digest = contentDigest(bodyBuf);
   const ts = created ?? Math.floor(Date.now() / 1000);

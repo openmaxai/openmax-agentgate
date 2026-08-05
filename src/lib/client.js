@@ -14,6 +14,7 @@ export class AgentSigner {
   #tenantId;
   #agentId;
   #kid;
+  #pathPrefix;
 
   /**
    * @param {object} opts
@@ -21,8 +22,9 @@ export class AgentSigner {
    * @param {string} opts.tenantId
    * @param {string} opts.agentId
    * @param {string} opts.kid - key identifier
+   * @param {string} [opts.pathPrefix] - prefix the reverse proxy strips (e.g. "/ajj/agent")
    */
-  constructor({ privateKey, tenantId, agentId, kid }) {
+  constructor({ privateKey, tenantId, agentId, kid, pathPrefix }) {
     if (!privateKey || privateKey.asymmetricKeyType !== 'ed25519') {
       throw new Error('AgentSigner requires an Ed25519 private key');
     }
@@ -33,6 +35,7 @@ export class AgentSigner {
     this.#tenantId = tenantId;
     this.#agentId = agentId;
     this.#kid = kid;
+    this.#pathPrefix = pathPrefix || '';
   }
 
   /**
@@ -52,12 +55,14 @@ export class AgentSigner {
       tenantId: this.#tenantId,
       agentId: this.#agentId,
       kid: this.#kid,
+      pathPrefix: this.#pathPrefix,
     });
   }
 
   get tenantId() { return this.#tenantId; }
   get agentId() { return this.#agentId; }
   get kid() { return this.#kid; }
+  get pathPrefix() { return this.#pathPrefix; }
 }
 
 /**
@@ -68,6 +73,7 @@ export class AgentSigner {
  * @param {string} config.tenant_id
  * @param {string} config.agent_id
  * @param {string} config.key_id
+ * @param {string} [config.path_prefix] - prefix the reverse proxy strips (e.g. "/ajj/agent")
  * @returns {AgentSigner}
  */
 export function createSigner(config) {
@@ -77,5 +83,6 @@ export function createSigner(config) {
     tenantId: config.tenant_id,
     agentId: config.agent_id,
     kid: config.key_id,
+    pathPrefix: config.path_prefix,
   });
 }
